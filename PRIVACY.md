@@ -1,48 +1,33 @@
-# Privacy Policy
+# Forvo Helper privacy policy
 
-Forvo Helper is a local browser extension for Forvo recording and Ukrainian stress lookup.
+This policy covers Forvo Helper 1.0.1 for Chrome, Firefox and Opera. You can check the settings that apply to your installation in Options under Lookup.
 
-Stored settings may include:
+## Recording and counts
 
-- recording trigger settings
-- extension appearance mode and style preferences
-- hover delay and page hotkey
-- Goroh lookup mode
-- whether lookup tabs should be focused
-- ChatGPT target chat URL and fallback prompt template
-- whether ChatGPT prompts should be submitted automatically
-- whether duplicate ChatGPT prompts should be skipped
-- whether ChatGPT should open when a Forvo page opens
-- whether the toolbar badge should show today's submitted count
+On Forvo recording pages, the extension reads the current word, the page address and the recording controls. It can activate Forvo’s record button when you hover over it or press the shortcut. Forvo handles microphone access, the recording and any audio you submit. Forvo Helper does not request microphone access, record audio or send an audio copy to the developer.
 
-The extension also stores local workflow records with the last detected word, the last stress result and source, the most recent pending ChatGPT prompt, local recording history for the last 400 days, and the last refreshed Forvo profile word count. Recording history stores normalized Forvo recording URLs, words, source URLs, first and last observed submission timestamps, and attempt counts per local day so the popup summary and heatmap, toolbar badge, and Options stats tab can count unique newly submitted recordings. It can be cleared from the Options stats tab without resetting settings. These records are used only to keep the popup, toolbar badge, stats, and fallback workflow consistent.
+The extension counts the submission buttons you use. This count can differ from the number of pronunciations Forvo publishes. The calendar and toolbar use a rolling 400-day history of words, original and normalized Forvo page addresses, local dates, first and last submission times and attempt counts. You can clear the recording history in Options under Stats without resetting your settings. This does not remove recordings on Forvo.
 
-Browser permissions:
+Refreshing the profile total may open an inactive tab for your Forvo account or public profile. The extension stores the username, profile address, count, refresh time and any short error message in your browser profile.
 
-- `storage`, used to save extension settings, local workflow status, and local recording history
-- `tabs`, used to open or reuse Goroh and ChatGPT tabs and send extension messages to supported tabs
-- `alarms`, used to refresh the local daily toolbar badge after midnight
-- `scripting`, used to attach the packaged ChatGPT content script to an existing ChatGPT tab after extension reload without reloading the chat
+## Dictionary and chat options
 
-Host permissions:
+For some Ukrainian words, the extension can mark stress locally. The following settings can also open third-party pages in your browser.
 
-- `https://forvo.com/*` and `https://*.forvo.com/*`, used to detect Forvo recording pages and activate the record control
-- `https://goroh.pp.ua/*` and `https://www.goroh.pp.ua/*`, used to search Goroh and detect stress marks on result pages
-- `https://chatgpt.com/*` and `https://chat.openai.com/*`, used when the optional ChatGPT preload or fallback opens, fills a prompt, or compares the latest visible user message to avoid a duplicate prompt
+- **Dictionary lookup** sends the word to [Goroh](https://goroh.pp.ua/) in a search request and reads the result to find a stress mark.
+- **Preload ChatGPT** opens the configured chat page when a Forvo recording page opens. Preloading alone does not include the word.
+- **ChatGPT fallback** can fill a prompt containing the word and your prompt template when a stress mark is missing. [ChatGPT](https://chatgpt.com/) can read the filled text even before you press Send. Automatic submission is a separate option and is off by default. To avoid duplicates, the extension can check the latest visible message you sent in that chat.
 
-Network behavior:
+Those visits can appear in browser history and use your existing sign-ins and cookies. Each service handles requests under its own policy. Turning off lookups prevents future lookups. It cannot remove a request or message already received by another service.
 
-- The extension does not make background analytics, advertising, tracking, or telemetry requests.
-- The extension may open browser tabs to Goroh or ChatGPT when the user enables those workflow settings.
-- The extension may open a temporary inactive Forvo public profile tab to refresh the popup's total pronounced-word count. It opens the Forvo account page only when the username has not been cached yet or the cached public profile cannot be read. It stores only the username, profile URL, total count, refresh time, and a short error message when refresh fails.
-- The extension does not run remote hosted JavaScript.
+## Differences between browsers
 
-Data sale and sharing:
+**Chrome** enables automatic Goroh lookup, ChatGPT preload and fallback on a new installation. Disable them in Lookup if you do not want those visits. Chrome requests access to Forvo, Goroh and the supported ChatGPT domains at installation, along with the tabs permission to find and reuse tabs. Settings use Chrome sync storage. If you use browser sync, settings including your chat address and prompt template may be copied to other devices. The pending prompt uses local storage.
 
-- The extension does not sell, transfer, or share user data.
-- The extension does not use data for creditworthiness, advertising, analytics, or unrelated purposes.
+**Firefox and Opera** start with external lookups, preload, fallback and automatic submission off. They request access to the relevant provider when you enable an option. Firefox can also ask for permission to send the applicable data. You can disable the option or revoke site access in the browser. These editions do not request the general tabs permission. Settings are local to the browser profile. Pending prompts and temporary lookup tab identifiers use browser session storage. A pending prompt older than a minute cannot trigger a fill.
 
-Chrome sync:
+All editions keep workflow status locally, including the last detected word, page addresses, the most recent lookup result, source and a short sample when available. They use storage for preferences and history, alarms for the daily toolbar counter and scripting to run the included helpers on supported pages. The extension does not download executable code or sell your data. It does not use your information for credit decisions, advertising, tracking, analytics or unrelated purposes.
 
-- Settings are stored in Chrome sync storage when available, so Chrome may sync them through the user's browser profile according to the user's Chrome sync settings.
-- Runtime status and recording history are stored locally and are not intended to sync between devices.
+## Optional feedback after removal
+
+The Chrome edition registers an [optional feedback form](https://molodchyk.com/extensions/uninstall/). If Chrome opens that page after removal, the website receives a page request with the product, browser source, extension version and interface language in the address. If you submit the form, Formspree receives those details, the reason you select and any comments or reply address you enter. You can close the page without submitting anything. The Firefox and Opera editions do not register this form.
